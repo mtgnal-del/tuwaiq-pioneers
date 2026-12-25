@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "رواد طويق | Tuwaiq Pioneers",
+  "short_name": "رواد طويق",
+  "description": "تطبيق ويب تقدمي تعليمي للمراحل الابتدائية والمتوسطة والثانوية بتصميم مستلهم من الهوية السعودية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#006C35",
+  "background_color": "#F6F8F7",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

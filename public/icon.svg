@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="108" fill="#006C35" />
+  <rect x="28" y="28" width="456" height="456" rx="84" fill="none" stroke="#C5A059" stroke-opacity="0.45" stroke-width="6" />
+
+  <!-- Subtle Tuwaiq Horizon Ridge -->
+  <path d="M96 368 L174 334 L224 344 L288 326 L346 344 L416 330 L416 376 L96 376 Z" fill="#004D26" opacity="0.55" />
+  <path d="M104 378 L408 378" stroke="#C5A059" stroke-width="7" stroke-linecap="round" />
+
+  <!-- Palm Tree -->
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Trunk -->
+    <path d="M256 292 L256 176" stroke-width="20" />
+    <!-- Crown & Fronds -->
+    <path d="M256 178 C218 142 178 134 148 156" stroke-width="14" />
+    <path d="M256 178 C294 142 334 134 364 156" stroke-width="14" />
+    <path d="M256 168 C222 120 192 104 166 112" stroke-width="13" />
+    <path d="M256 168 C290 120 320 104 346 112" stroke-width="13" />
+    <path d="M256 164 C236 114 236 90 256 78 C276 90 276 114 256 164" stroke-width="11" fill="#FFFFFF" />
+    <path d="M256 188 C214 176 186 184 166 208" stroke-width="12" />
+    <path d="M256 188 C298 176 326 184 346 208" stroke-width="12" />
+  </g>
+
+  <!-- Subtle Gold Palm Accent -->
+  <circle cx="242" cy="192" r="7" fill="#C5A059" />
+  <circle cx="270" cy="192" r="7" fill="#C5A059" />
+
+  <!-- Two Crossed Ceremonial Swords -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left-to-Right Sword Blade -->
+    <path d="M148 318 C206 286 278 272 356 266" stroke="#FFFFFF" stroke-width="13" />
+    <!-- Right-to-Left Sword Blade -->
+    <path d="M364 318 C306 286 234 272 156 266" stroke="#FFFFFF" stroke-width="13" />
+    <!-- Sword Hilts (Gold) -->
+    <path d="M142 304 L168 334" stroke="#C5A059" stroke-width="12" />
+    <path d="M126 330 L152 316" stroke="#C5A059" stroke-width="11" />
+    <path d="M370 304 L344 334" stroke="#C5A059" stroke-width="12" />
+    <path d="M386 330 L360 316" stroke="#C5A059" stroke-width="11" />
+  </g>
+</svg>

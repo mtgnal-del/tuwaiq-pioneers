@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix رواد طويق | Tuwaiq Pioneers",
+  "description": "تطبيق ويب تقدمي تعليمي للمراحل الابتدائية (1-6) والمتوسطة (1-3) والثانوية (1-3) بتصميم مستلهم من الهوية السعودية وجاهز للتوسع وتعبئة المحتوى لاحقًا.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

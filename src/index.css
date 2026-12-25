@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --saudi-green: #006C35;
+  --saudi-green-deep: #004D26;
+  --saudi-gold: #A98233;
+  --saudi-gold-soft: #C5A059;
+  --surface-canvas: #F6F8F7;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #EDF2EF;
+  --border-hairline: #DCE5DF;
+  --text-primary: #112219;
+  --text-secondary: #43574C;
+  --text-muted: #5F7368;
+}
+
+.dark {
+  --saudi-green: #006C35;
+  --saudi-green-deep: #005228;
+  --saudi-gold: #DFBE72;
+  --saudi-gold-soft: #C5A059;
+  --surface-canvas: #0B1510;
+  --surface-card: #122119;
+  --surface-subtle: #182C22;
+  --border-hairline: #233B2F;
+  --text-primary: #EDF4F0;
+  --text-secondary: #B7C9BF;
+  --text-muted: #8FA699;
+}
+
+@layer base {
+  html {
+    font-family: 'Cairo', 'Nunito', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[lang="en"] {
+    font-family: 'Nunito', 'Cairo', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #006C35;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #DFBE72;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth view entrance using compositor properties only */
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-enter {
+  animation: viewFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-view-enter {
+    animation: none;
+  }
+}
+
+/* Safe area padding helper for mobile bottom bar */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* 3D Flashcard Flip using compositor-only transform */
+.flashcard-perspective {
+  perspective: 1200px;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flashcard-inner.flashcard-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-face-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-inner {
+    transition: none;
+  }
+}
