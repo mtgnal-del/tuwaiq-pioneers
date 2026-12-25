@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رواد طويق | رياضيات أول ابتدائي — ف1 (1448هـ)</title>
+<style>
+  :root {
+    --green: #006C35;
+    --green-dark: #004d26;
+    --gold: #C5A059;
+    --bg: #f4f7f5;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #4b5563;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.7;
+  }
+  header {
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: #fff;
+    padding: 20px 16px;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+  }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 6px 0 0; font-size: 14px; color: #e5e7eb; }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .tab-btn {
+    padding: 10px 16px;
+    border: 2px solid var(--green);
+    background: #fff;
+    color: var(--green);
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--green);
+    color: #fff;
+  }
+  .container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 14px 40px;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    border-right: 5px solid var(--green);
+  }
+  .card h2, .card h3 { color: var(--green); margin-top: 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 15px;
+  }
+  th, td {
+    border: 1px solid #d1d5db;
+    padding: 10px;
+    text-align: right;
+  }
+  th { background: var(--green); color: #fff; }
+  tr:nth-child(even) { background: #f9fafb; }
+
+  /* Quiz */
+  .q-text { font-size: 18px; font-weight: bold; margin-bottom: 12px; }
+  .opt-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    margin: 8px 0;
+    font-size: 16px;
+    border: 2px solid #d1d5db;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    text-align: right;
+  }
+  .opt-btn:hover { border-color: var(--green); background: #ecfdf5; }
+  .opt-btn.correct { background: #d1fae5; border-color: #059669; color: #065f46; font-weight: bold; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  .btn-primary {
+    background: var(--green);
+    color: #fff;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .btn-primary:hover { background: var(--green-dark); }
+  .btn-gold {
+    background: var(--gold);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 14px;
+  }
+  .answer-key {
+    background: #f0fdf4;
+    border: 1px dashed var(--green);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--green-dark);
+    display: none;
+  }
+  .ws-header {
+    border-bottom: 2px solid #333;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  @media print {
+    header, .tabs, .no-print { display: none !important; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .section { display: none !important; }
+    .section.active { display: block !important; }
+    .card { box-shadow: none; border: 1px solid #999; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>رواد طويق | Tuwaiq Pioneers</h1>
+  <p>رياضيات الصف الأول الابتدائي — الفصل الدراسي الأول (1448هـ) | نظام الفصلين</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="showTab('summary', this)">📘 الملخص الشامل</button>
+  <button class="tab-btn" onclick="showTab('quiz', this)">🎯 الاختبار التفاعلي</button>
+  <button class="tab-btn" onclick="showTab('worksheets', this)">📝 أوراق العمل (PDF)</button>
+  <button class="tab-btn" onclick="showTab('exams', this)">📋 5 نماذج مركزية</button>
+</nav>
+
+<div class="container">
+
+  <!-- 1. الملخص الشامل -->
+  <section id="summary" class="section active">
+    <div class="card">
+      <h2>الملخص الشامل — الفصول الستة (الفصل الدراسي الأول 1448هـ)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>الفصل</th>
+            <th>العنوان</th>
+            <th>أهم المهارات والمفاهيم</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>الفصل 1</strong></td>
+            <td>المقارنة والتصنيف</td>
+            <td>تصنيف الأشياء حسب اللون أو الشكل أو الحجم، واستخدام عبارات: <strong>أكثر من / أقل من / يساوي</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>الفصل 2</strong></td>
+            <td>الأعداد حتى 5</td>
+            <td>عدّ المجموعات وقراءة وكتابة الأعداد <strong>1، 2، 3، 4، 5</strong>، وفهم <strong>الصفر (0)</strong> للمجموعة الفارغة.</td>
+          </tr>
+          <tr>
+            <td><strong>الفصل 3</strong></td>
+            <td>الموقع والنمط</td>
+            <td>تحديد الموقع: <strong>فوق/تحت، أمام/خلف، أعلى/وسط/أسفل</strong>، وإنشاء وإكمال الأنماط المتكررة.</td>
+          </tr>
+          <tr>
+            <td><strong>الفصل 4</strong></td>
+            <td>الأعداد حتى 10</td>
+            <td>قراءة وكتابة الأعداد من <strong>6 إلى 10</strong>، ومقارنة الأعداد وترتيبها على خط الأعداد.</td>
+          </tr>
+          <tr>
+            <td><strong>الفصل 5</strong></td>
+            <td>الأعداد حتى 20</td>
+            <td>العد من <strong>11 إلى 20</strong>، وفهم فكرة <strong>عشرة واحدة + آحاد</strong> (مثال: 13 = 10 و 3).</td>
+          </tr>
+          <tr>
+            <td><strong>الفصل 6</strong></td>
+            <td>الجمع</td>
+            <td>ضم مجموعتين معًا، وكتابة جملة الجمع باستخدام <strong>(+) و (=)</strong> (مثال: 3 + 2 = 5).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. الاختبار التفاعلي -->
+  <section id="quiz" class="section">
+    <div class="card">
+      <h2>الاختبار التفاعلي (8 أسئلة — تصحيح فوري)</h2>
+      <div id="quiz-progress" style="color:var(--muted); margin-bottom:10px; font-weight:bold;"></div>
+      <div id="quiz-box"></div>
+      <div id="quiz-result" style="text-align:center;"></div>
+    </div>
+  </section>
+
+  <!-- 3. أوراق العمل -->
+  <section id="worksheets" class="section">
+    <button class="btn-gold no-print" onclick="window.print()">🖨️ طباعة / حفظ أوراق العمل PDF</button>
+
+    <div class="card">
+      <div class="ws-header">
+        <span>الاسم: ............................</span>
+        <span>ورقة عمل (1): الأعداد والمقارنة</span>
+        <span>الصف: أول ابتدائي</span>
+      </div>
+      <p><strong>1. عدّ واكتب العدد المناسب:</strong></p>
+      <p>🍎 🍎 🍎 🍎 = ( &nbsp;&nbsp;&nbsp;&nbsp; ) &nbsp;&nbsp;|&nbsp;&nbsp; ⭐ ⭐ ⭐ ⭐ ⭐ ⭐ = ( &nbsp;&nbsp;&nbsp;&nbsp; ) &nbsp;&nbsp;|&nbsp;&nbsp; (مجموعة فارغة) = ( &nbsp;&nbsp;&nbsp;&nbsp; )</p>
+      <p><strong>2. ضع دائرة حول العدد الأكبر:</strong></p>
+      <p>( 4 &nbsp; — &nbsp; 7 ) &nbsp;&nbsp;&nbsp;&nbsp; ( 9 &nbsp; — &nbsp; 6 ) &nbsp;&nbsp;&nbsp;&nbsp; ( 3 &nbsp; — &nbsp; 1 )</p>
+      <p><strong>3. أكمل الأعداد الناقصة:</strong></p>
+      <p>1 ، 2 ، ...... ، 4 ، ...... ، 6 ، 7 ، ...... ، 9 ، 10</p>
+    </div>
+
+    <div class="card">
+      <div class="ws-header">
+        <span>الاسم: ............................</span>
+        <span>ورقة عمل (2): الأنماط والجمع</span>
+        <span>الصف: أول ابتدائي</span>
+      </div>
+      <p><strong>1. أكمل النمط:</strong></p>
+      <p>🔴 ، 🔵 ، 🔴 ، 🔵 ، ........</p>
+      <p>🔺 ، 🔺 ، 🟩 ، 🔺 ، 🔺 ، ........</p>
+      <p><strong>2. أوجد ناتج الجمع:</strong></p>
+      <p>2 + 1 = ...... &nbsp;&nbsp;|&nbsp;&nbsp; 3 + 3 = ...... &nbsp;&nbsp;|&nbsp;&nbsp; 4 + 2 = ...... &nbsp;&nbsp;|&nbsp;&nbsp; 5 + 0 = ......</p>
+      <p><strong>3. مسألة:</strong> في السلة 3 برتقالات، وأضفنا برتقالتين. كم برتقالة في السلة؟</p>
+      <p>...... + ...... = ......</p>
+    </div>
+  </section>
+
+  <!-- 4. 5 نماذج اختبارات مركزية -->
+  <section id="exams" class="section">
+    <button class="btn-gold no-print" onclick="window.print()">🖨️ طباعة النماذج المركزية PDF</button>
+    <div id="exams-container"></div>
+  </section>
+
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+const quizData = [
+  { q: "1. أي عدد يعبّر عن المجموعة الفارغة؟", opts: ["1", "0", "2", "5"], a: 1 },
+  { q: "2. ما العدد التالي مباشرة بعد العدد 7؟", opts: ["6", "8", "9", "5"], a: 1 },
+  { q: "3. ناتج الجمع: 3 + 2 = ؟", opts: ["4", "5", "6", "1"], a: 1 },
+  { q: "4. أي عدد أكبر من 6 وأقل من 8؟", opts: ["5", "7", "9", "4"], a: 1 },
+  { q: "5. أكمل النمط: ⭐، 🌙، ⭐، 🌙، ...", opts: ["⭐", "🌙", "☀️", "☁️"], a: 0 },
+  { q: "6. ناتج الجمع: 4 + 0 = ؟", opts: ["0", "4", "5", "1"], a: 1 },
+  { q: "7. العدد 12 يقع بين العددين:", opts: ["10 و 11", "11 و 13", "13 و 14", "9 و 10"], a: 1 },
+  { q: "8. مع أحمد 2 تفاحة وأعطاه أبوه 3 تفاحات، كم أصبح معه؟", opts: ["4", "5", "6", "1"], a: 1 }
+];
+let cur = 0, score = 0;
+function renderQuiz() {
+  const prog = document.getElementById('quiz-progress');
+  const box = document.getElementById('quiz-box');
+  const res = document.getElementById('quiz-result');
+  if (cur >= quizData.length) {
+    prog.innerHTML = "";
+    box.innerHTML = "";
+    res.innerHTML = `<h3 style="color:var(--green)">أحسنت! نتيجتك: ${score} من ${quizData.length}</h3>
+      <button class="btn-primary" onclick="cur=0;score=0;renderQuiz();">إعادة الاختبار</button>`;
+    return;
+  }
+  res.innerHTML = "";
+  prog.innerHTML = `السؤال ${cur + 1} من ${quizData.length}`;
+  const item = quizData[cur];
+  box.innerHTML = `<div class="q-text">${item.q}</div>` +
+    item.opts.map((o, i) => `<button class="opt-btn" onclick="checkAns(this, ${i}, ${item.a})">${o}</button>`).join('');
+}
+function checkAns(btn, idx, correct) {
+  const all = btn.parentNode.querySelectorAll('.opt-btn');
+  all.forEach(b => b.disabled = true);
+  if (idx === correct) { btn.classList.add('correct'); score++; }
+  else { btn.classList.add('wrong'); all[correct].classList.add('correct'); }
+  setTimeout(() => { cur++; renderQuiz(); }, 850);
+}
+renderQuiz();
+
+const exams = [
+  {
+    title: "النموذج (1) — قياس المهارات الأساسية",
+    qs: [
+      "1. أي الأعداد التالية هو الأصغر؟ (أ) 8 &nbsp; (ب) 3 &nbsp; (ج) 5 &nbsp; (د) 9",
+      "2. ما العدد السابق للعدد 10؟ (أ) 8 &nbsp; (ب) 9 &nbsp; (ج) 11 &nbsp; (د) 7",
+      "3. ناتج 2 + 2 هو: (أ) 3 &nbsp; (ب) 4 &nbsp; (ج) 5 &nbsp; (د) 2",
+      "4. عدد أصابع اليد الواحدة هو: (أ) 4 &nbsp; (ب) 5 &nbsp; (ج) 6 &nbsp; (د) 10",
+      "5. في النمط (أ، ب، أ، ب، ...) العنصر التالي هو: (أ) أ &nbsp; (ب) ب &nbsp; (ج) ج &nbsp; (د) د"
+    ],
+    key: "1:(ب) | 2:(ب) | 3:(ب) | 4:(ب) | 5:(أ)"
+  },
+  {
+    title: "النموذج (2) — الأعداد حتى 20",
+    qs: [
+      "1. أي عدد أكبر من 14؟ (أ) 11 &nbsp; (ب) 12 &nbsp; (ج) 16 &nbsp; (د) 13",
+      "2. العدد الذي يلي 17 هو: (أ) 16 &nbsp; (ب) 18 &nbsp; (ج) 19 &nbsp; (د) 15",
+      "3. العدد 10 مضافًا إليه 3 يساوي: (أ) 11 &nbsp; (ب) 12 &nbsp; (ج) 13 &nbsp; (د) 14",
+      "4. أي المجموعات تمثل الصفر؟ (أ) قلمان &nbsp; (ب) قلم &nbsp; (ج) لا يوجد أقلام &nbsp; (د) 3 أقلام",
+      "5. ناتج 5 + 1 هو: (أ) 5 &nbsp; (ب) 6 &nbsp; (ج) 7 &nbsp; (د) 4"
+    ],
+    key: "1:(ج) | 2:(ب) | 3:(ج) | 4:(ج) | 5:(ب)"
+  },
+  {
+    title: "النموذج (3) — الجمع وحل المسائل",
+    qs: [
+      "1. مع سارة 4 أقلام واشترت 2 قلم، المجموع: (أ) 5 &nbsp; (ب) 6 &nbsp; (ج) 7 &nbsp; (د) 8",
+      "2. ناتج 0 + 7 هو: (أ) 0 &nbsp; (ب) 6 &nbsp; (ج) 7 &nbsp; (د) 8",
+      "3. أي جملة جمع صحيحة؟ (أ) 1+1=3 &nbsp; (ب) 2+3=5 &nbsp; (ج) 4+1=6 &nbsp; (د) 3+0=0",
+      "4. العدد الواقع بين 5 و 7 هو: (أ) 4 &nbsp; (ب) 6 &nbsp; (ج) 8 &nbsp; (د) 3",
+      "5. إذا كان لدينا 3 كرات وأضفنا 3 كرات يصبح العدد: (أ) 5 &nbsp; (ب) 6 &nbsp; (ج) 7 &nbsp; (د) 4"
+    ],
+    key: "1:(ب) | 2:(ج) | 3:(ب) | 4:(ب) | 5:(ب)"
+  },
+  {
+    title: "النموذج (4) — الموقع والأنماط والمقارنة",
+    qs: [
+      "1. أي عدد يساوي العدد 8؟ (أ) 6 &nbsp; (ب) 7 &nbsp; (ج) 8 &nbsp; (د) 9",
+      "2. في الترتيب (الأول، الثاني، ...) يأتي بعد الثاني: (أ) الأول &nbsp; (ب) الثالث &nbsp; (ج) الرابع &nbsp; (د) الخامس",
+      "3. العبارة الصحيحة هي: (أ) 9 أقل من 4 &nbsp; (ب) 5 أكثر من 2 &nbsp; (ج) 3 أكثر من 7 &nbsp; (د) 1 أكثر من 6",
+      "4. ناتج 4 + 3 هو: (أ) 6 &nbsp; (ب) 7 &nbsp; (ج) 8 &nbsp; (د) 5",
+      "5. العدد السابق للعدد 15 هو: (أ) 13 &nbsp; (ب) 14 &nbsp; (ج) 16 &nbsp; (د) 12"
+    ],
+    key: "1:(ج) | 2:(ب) | 3:(ب) | 4:(ب) | 5:(ب)"
+  },
+  {
+    title: "النموذج (5) — مراجعة شاملة",
+    qs: [
+      "1. أي الأعداد مرتب من الأصغر للأكبر؟ (أ) 3، 2، 1 &nbsp; (ب) 2، 4، 6 &nbsp; (ج) 5، 3، 4 &nbsp; (د) 7، 6، 8",
+      "2. ناتج 3 + 2 هو: (أ) 4 &nbsp; (ب) 5 &nbsp; (ج) 6 &nbsp; (د) 3",
+      "3. العدد الذي يأتي بعد 19 هو: (أ) 18 &nbsp; (ب) 20 &nbsp; (ج) 21 &nbsp; (د) 17",
+      "4. إذا وقف محمد خلف خالد، فإن خالد يقف: (أ) خلف محمد &nbsp; (ب) أمام محمد &nbsp; (ج) بجانب محمد &nbsp; (د) تحت محمد",
+      "5. ناتج 1 + 5 هو: (أ) 4 &nbsp; (ب) 5 &nbsp; (ج) 6 &nbsp; (د) 7"
+    ],
+    key: "1:(ب) | 2:(ب) | 3:(ب) | 4:(ب) | 5:(ج)"
+  }
+];
+
+document.getElementById('exams-container').innerHTML = exams.map((ex, i) => `
+  <div class="card">
+    <h3>${ex.title}</h3>
+    ${ex.qs.map(q => `<p>${q}</p>`).join('')}
+    <button class="btn-primary no-print" onclick="const k=document.getElementById('key-${i}');k.style.display=k.style.display==='block'?'none':'block';">إظهار / إخفاء نموذج الإجابة</button>
+    <div id="key-${i}" class="answer-key"><strong>مفتاح الإجابة:</strong> ${ex.key}</div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>

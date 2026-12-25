@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رواد طويق | رياضيات ثاني ابتدائي — ف1 (1448هـ)</title>
+<style>
+  :root {
+    --green: #006C35;
+    --green-dark: #004d26;
+    --gold: #C5A059;
+    --bg: #f4f7f5;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #4b5563;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.7;
+  }
+  header {
+    background: linear-gradient(135deg, var(--green), var(--green-dark));
+    color: #fff;
+    padding: 20px 16px;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+  }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 6px 0 0; font-size: 14px; color: #e5e7eb; }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .tab-btn {
+    padding: 10px 16px;
+    border: 2px solid var(--green);
+    background: #fff;
+    color: var(--green);
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--green); color: #fff; }
+  .container { max-width: 900px; margin: 20px auto; padding: 0 14px 40px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    border-right: 5px solid var(--green);
+  }
+  .card h2, .card h3 { color: var(--green); margin-top: 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; }
+  th, td { border: 1px solid #d1d5db; padding: 10px; text-align: right; }
+  th { background: var(--green); color: #fff; }
+  tr:nth-child(even) { background: #f9fafb; }
+  .q-text { font-size: 18px; font-weight: bold; margin-bottom: 12px; }
+  .opt-btn {
+    display: block; width: 100%; padding: 12px 14px; margin: 8px 0;
+    font-size: 16px; border: 2px solid #d1d5db; border-radius: 10px;
+    background: #fff; cursor: pointer; text-align: right;
+  }
+  .opt-btn:hover { border-color: var(--green); background: #ecfdf5; }
+  .opt-btn.correct { background: #d1fae5; border-color: #059669; color: #065f46; font-weight: bold; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  .btn-primary {
+    background: var(--green); color: #fff; border: none; padding: 11px 22px;
+    border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 10px;
+  }
+  .btn-gold {
+    background: var(--gold); color: #fff; border: none; padding: 10px 18px;
+    border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; margin-bottom: 14px;
+  }
+  .answer-key {
+    background: #f0fdf4; border: 1px dashed var(--green); padding: 10px 14px;
+    border-radius: 8px; margin-top: 10px; font-size: 14px; color: var(--green-dark); display: none;
+  }
+  .ws-header {
+    border-bottom: 2px solid #333; padding-bottom: 8px; margin-bottom: 12px;
+    display: flex; justify-content: space-between; font-size: 14px; font-weight: bold;
+  }
+  @media print {
+    header, .tabs, .no-print { display: none !important; }
+    .container { max-width: 100%; margin: 0; padding: 0; }
+    .section { display: none !important; }
+    .section.active { display: block !important; }
+    .card { box-shadow: none; border: 1px solid #999; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>رواد طويق | Tuwaiq Pioneers</h1>
+  <p>رياضيات الصف الثاني الابتدائي — الفصل الدراسي الأول (1448هـ) | نظام الفصلين</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="showTab('summary', this)">📘 الملخص الشامل</button>
+  <button class="tab-btn" onclick="showTab('quiz', this)">🎯 الاختبار التفاعلي</button>
+  <button class="tab-btn" onclick="showTab('worksheets', this)">📝 أوراق العمل (PDF)</button>
+  <button class="tab-btn" onclick="showTab('exams', this)">📋 5 نماذج مركزية</button>
+</nav>
+
+<div class="container">
+
+  <!-- 1. الملخص الشامل -->
+  <section id="summary" class="section active">
+    <div class="card">
+      <h2>الملخص الشامل — الفصول الستة (الصف الثاني الابتدائي — ف1)</h2>
+      <table>
+        <thead>
+          <tr><th>الفصل</th><th>العنوان</th><th>أهم المهارات والمفاهيم الأساسية</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>الفصل 1</strong></td>
+            <td>القيمة المنزلية حتى 100 والأنماط</td>
+            <td>الآحاد والعشرات (مثال: 47 = 7 آحاد و4 عشرات)، تقدير الكميات، مقارنة الأعداد (&lt; ، &gt; ، =)، ترتيب الأعداد، والأنماط العددية (العد بالاثنينات والخمسات والعشرات).</td>
+          </tr>
+          <tr>
+            <td><strong>الفصل 2</strong></td>
+            <td>طرائق الجمع</td>
+            <td>خاصية الإبدال (5+3 = 3+5)، الجمع بالعد التصاعدي، جمع العدد إلى نفسه (مضاعفات)، وجمع ثلاثة أعداد بتكوين عشرة أولًا.</td>
+          </tr>
+          <tr>
+            <td><strong>الفصل 3</strong></td>
+            <td>طرائق الطرح</td>
+            <td>الطرح بالعد التنازلي، طرح الصفر وطرح الكل، العلاقة العكسية بين الجمع والطرح (مثال: 8-3=5 لأن 5+3=8)، والحقائق المترابطة.</td>
+          </tr>
+          <tr>
+            <td><strong>الفصل 4</strong></td>
+            <td>تمثيل البيانات وقراءتها</td>
+            <td>جمع البيانات وتنظيمها باستخدام إشارات العد، قراءة جدول الإشارات، والتمثيل بالصور وبالأعمدة، واستخراج الأكثر والأقل.</td>
+          </tr>
+          <tr>
+            <td><strong>الفصل 5</strong></td>
+            <td>جمع الأعداد المكوّنة من رقمين</td>
+            <td>جمع العشرات، الجمع بالعد التصاعدي على لوحة المئة، إعادة التجميع عند تجاوز الآحاد 9 (مثال: 27 + 15 = 42)، وتقدير ناتج الجمع بالتقريب.</td>
+          </tr>
+          <tr>
+            <td><strong>الفصل 6</strong></td>
+            <td>طرح الأعداد المكوّنة من رقمين</td>
+            <td>طرح العشرات، إعادة التجميع (الاستلاف من العشرات عند الحاجة)، التحقق من صحة الطرح بالجمع، وتقدير ناتج الطرح.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. الاختبار التفاعلي -->
+  <section id="quiz" class="section">
+    <div class="card">
+      <h2>الاختبار التفاعلي (8 أسئلة — تصحيح فوري)</h2>
+      <div id="quiz-progress" style="color:var(--muted); margin-bottom:10px; font-weight:bold;"></div>
+      <div id="quiz-box"></div>
+      <div id="quiz-result" style="text-align:center;"></div>
+    </div>
+  </section>
+
+  <!-- 3. أوراق العمل -->
+  <section id="worksheets" class="section">
+    <button class="btn-gold no-print" onclick="window.print()">🖨️ طباعة / حفظ أوراق العمل PDF</button>
+    <div class="card">
+      <div class="ws-header">
+        <span>الاسم: ............................</span>
+        <span>ورقة عمل (1): القيمة المنزلية والأنماط</span>
+        <span>ثاني ابتدائي</span>
+      </div>
+      <p><strong>1. اكتب قيمة الرقم الذي تحته خط:</strong></p>
+      <p>6<u>4</u> : ( ...... ) &nbsp;&nbsp;|&nbsp;&nbsp; <u>8</u>2 : ( ...... ) &nbsp;&nbsp;|&nbsp;&nbsp; <u>5</u>0 : ( ...... )</p>
+      <p><strong>2. قارن بوضع (&lt; أو &gt; أو =):</strong></p>
+      <p>38 [ &nbsp; ] 83 &nbsp;&nbsp;&nbsp;&nbsp; 54 [ &nbsp; ] 45 &nbsp;&nbsp;&nbsp;&nbsp; 70 [ &nbsp; ] 70</p>
+      <p><strong>3. أكمل النمط:</strong></p>
+      <p>5 ، 10 ، 15 ، ...... ، ...... ، 30</p>
+    </div>
+
+    <div class="card">
+      <div class="ws-header">
+        <span>الاسم: ............................</span>
+        <span>ورقة عمل (2): جمع وطرح رقمين</span>
+        <span>ثاني ابتدائي</span>
+      </div>
+      <p><strong>1. أوجد ناتج الجمع:</strong></p>
+      <p>34 + 12 = ...... &nbsp;&nbsp;|&nbsp;&nbsp; 48 + 15 = ...... &nbsp;&nbsp;|&nbsp;&nbsp; 20 + 50 = ......</p>
+      <p><strong>2. أوجد ناتج الطرح وتحقق بالجمع:</strong></p>
+      <p>56 - 23 = ...... &nbsp;&nbsp;|&nbsp;&nbsp; 42 - 18 = ...... &nbsp;&nbsp;|&nbsp;&nbsp; 70 - 30 = ......</p>
+      <p><strong>3. مسألة:</strong> مع خالد 35 ريالًا، اشترى كتابًا بـ 18 ريالًا. كم بقي معه؟</p>
+      <p>...... - ...... = ...... ريالًا</p>
+    </div>
+  </section>
+
+  <!-- 4. 5 نماذج اختبارات مركزية -->
+  <section id="exams" class="section">
+    <button class="btn-gold no-print" onclick="window.print()">🖨️ طباعة النماذج المركزية PDF</button>
+    <div id="exams-container"></div>
+  </section>
+
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+const quizData = [
+  { q: "1. ما قيمة الرقم 6 في العدد 63؟", opts: ["6", "60", "30", "3"], a: 1 },
+  { q: "2. أكمل النمط: 2 ، 4 ، 6 ، 8 ، ...", opts: ["9", "10", "11", "12"], a: 1 },
+  { q: "3. ناتج الجمع: 7 + 8 = ؟", opts: ["14", "15", "16", "13"], a: 1 },
+  { q: "4. الحقيقة المترابطة مع 6 + 4 = 10 هي:", opts: ["10 - 6 = 4", "10 + 4 = 14", "6 - 4 = 2", "10 - 2 = 8"], a: 0 },
+  { q: "5. ناتج جمع 35 + 24 = ؟", opts: ["58", "59", "69", "49"], a: 1 },
+  { q: "6. ناتج طرح 60 - 20 = ؟", opts: ["30", "40", "50", "80"], a: 1 },
+  { q: "7. العدد 45 مقربًا إلى أقرب عشرة يساوي:", opts: ["40", "50", "45", "60"], a: 1 },
+  { q: "8. عند طرح 32 - 17 نحتاج إلى:", opts: ["إعادة تجميع (استلاف)", "الجمع", "التقريب فقط", "لا شيء"], a: 0 }
+];
+let cur = 0, score = 0;
+function renderQuiz() {
+  const prog = document.getElementById('quiz-progress');
+  const box = document.getElementById('quiz-box');
+  const res = document.getElementById('quiz-result');
+  if (cur >= quizData.length) {
+    prog.innerHTML = ""; box.innerHTML = "";
+    res.innerHTML = `<h3 style="color:var(--green)">أحسنت! نتيجتك: ${score} من ${quizData.length}</h3>
+      <button class="btn-primary" onclick="cur=0;score=0;renderQuiz();">إعادة الاختبار</button>`;
+    return;
+  }
+  res.innerHTML = ""; prog.innerHTML = `السؤال ${cur + 1} من ${quizData.length}`;
+  const item = quizData[cur];
+  box.innerHTML = `<div class="q-text">${item.q}</div>` +
+    item.opts.map((o, i) => `<button class="opt-btn" onclick="checkAns(this, ${i}, ${item.a})">${o}</button>`).join('');
+}
+function checkAns(btn, idx, correct) {
+  const all = btn.parentNode.querySelectorAll('.opt-btn');
+  all.forEach(b => b.disabled = true);
+  if (idx === correct) { btn.classList.add('correct'); score++; }
+  else { btn.classList.add('wrong'); all[correct].classList.add('correct'); }
+  setTimeout(() => { cur++; renderQuiz(); }, 850);
+}
+renderQuiz();
+
+const exams = [
+  {
+    title: "النموذج (1) — القيمة المنزلية والأنماط",
+    qs: [
+      "1. عدد الآحاد في 79 هو: (أ) 7 &nbsp; (ب) 9 &nbsp; (ج) 70 &nbsp; (د) 90",
+      "2. العدد الذي يلي 49 مباشرة هو: (أ) 48 &nbsp; (ب) 50 &nbsp; (ج) 51 &nbsp; (د) 40",
+      "3. أي مقارنة صحيحة؟ (أ) 62 &lt; 26 &nbsp; (ب) 34 &gt; 43 &nbsp; (ج) 81 &gt; 79 &nbsp; (د) 50 &gt; 55",
+      "4. العدد التالي في النمط (10، 20، 30، ...) هو: (أ) 35 &nbsp; (ب) 40 &nbsp; (ج) 50 &nbsp; (د) 31",
+      "5. قيمة الرقم 5 في العدد 52 هي: (أ) 5 &nbsp; (ب) 2 &nbsp; (ج) 50 &nbsp; (د) 20"
+    ],
+    key: "1:(ب) | 2:(ب) | 3:(ج) | 4:(ب) | 5:(ج)"
+  },
+  {
+    title: "النموذج (2) — طرائق الجمع والطرح",
+    qs: [
+      "1. ناتج 6 + 6 هو: (أ) 11 &nbsp; (ب) 12 &nbsp; (ج) 13 &nbsp; (د) 10",
+      "2. إذا كان 4 + 5 = 9 فإن 5 + 4 = : (أ) 8 &nbsp; (ب) 9 &nbsp; (ج) 10 &nbsp; (د) 1",
+      "3. ناتج 14 - 6 = : (أ) 7 &nbsp; (ب) 8 &nbsp; (ج) 9 &nbsp; (د) 6",
+      "4. ناتج طرح العدد من نفسه (9 - 9) هو: (أ) 9 &nbsp; (ب) 1 &nbsp; (ج) 0 &nbsp; (د) 18",
+      "5. ناتج 3 + 7 + 4 = : (أ) 13 &nbsp; (ب) 14 &nbsp; (ج) 15 &nbsp; (د) 12"
+    ],
+    key: "1:(ب) | 2:(ب) | 3:(ب) | 4:(ج) | 5:(ب)"
+  },
+  {
+    title: "النموذج (3) — تمثيل البيانات وقراءتها",
+    qs: [
+      "1. الحزمة الواحدة في إشارات العد تمثل: (أ) 4 &nbsp; (ب) 5 &nbsp; (ج) 6 &nbsp; (د) 10",
+      "2. لتمثيل عدد الطلاب في فصل بشكل بصري واضح نستخدم: (أ) التمثيل بالأعمدة &nbsp; (ب) التقريب &nbsp; (ج) الطرح &nbsp; (د) الأنماط",
+      "3. إذا كان (🍎=2) فإن 3 تفاحات تمثل: (أ) 3 &nbsp; (ب) 5 &nbsp; (ج) 6 &nbsp; (د) 8",
+      "4. الفرق بين الأكثر (12) والأقل (5) هو: (أ) 6 &nbsp; (ب) 7 &nbsp; (ج) 8 &nbsp; (د) 17",
+      "5. مجموع 4 إشارات عد + حزمة واحدة هو: (أ) 8 &nbsp; (ب) 9 &nbsp; (ج) 10 &nbsp; (د) 5"
+    ],
+    key: "1:(ب) | 2:(أ) | 3:(ج) | 4:(ب) | 5:(ب)"
+  },
+  {
+    title: "النموذج (4) — جمع الأعداد من رقمين",
+    qs: [
+      "1. ناتج 40 + 30 = : (أ) 60 &nbsp; (ب) 70 &nbsp; (ج) 80 &nbsp; (د) 10",
+      "2. ناتج 26 + 13 = : (أ) 38 &nbsp; (ب) 39 &nbsp; (ج) 49 &nbsp; (د) 29",
+      "3. ناتج 38 + 15 = : (أ) 43 &nbsp; (ب) 53 &nbsp; (ج) 54 &nbsp; (د) 44",
+      "4. تقدير ناتج 29 + 31 بالتقريب لأقرب عشرة هو: (أ) 50 &nbsp; (ب) 60 &nbsp; (ج) 70 &nbsp; (د) 40",
+      "5. اشترت نورة قصة بـ 25 ريالًا ولعبة بـ 17 ريالًا، كم دفعت؟ (أ) 32 &nbsp; (ب) 42 &nbsp; (ج) 43 &nbsp; (د) 33"
+    ],
+    key: "1:(ب) | 2:(ب) | 3:(ب) | 4:(ب) | 5:(ب)"
+  },
+  {
+    title: "النموذج (5) — طرح الأعداد من رقمين ومراجعة",
+    qs: [
+      "1. ناتج 80 - 50 = : (أ) 20 &nbsp; (ب) 30 &nbsp; (ج) 40 &nbsp; (د) 130",
+      "2. ناتج 67 - 24 = : (أ) 42 &nbsp; (ب) 43 &nbsp; (ج) 33 &nbsp; (د) 44",
+      "3. ناتج 52 - 19 = : (أ) 33 &nbsp; (ب) 43 &nbsp; (ج) 32 &nbsp; (د) 34",
+      "4. للتحقق من صحة 45 - 15 = 30 نجمع: (أ) 45+30 &nbsp; (ب) 30+15 &nbsp; (ج) 45+15 &nbsp; (د) 30-15",
+      "5. في المكتبة 50 كتابًا، أُعير منها 18 كتابًا، بقي: (أ) 32 &nbsp; (ب) 42 &nbsp; (ج) 38 &nbsp; (د) 68"
+    ],
+    key: "1:(ب) | 2:(ب) | 3:(أ) | 4:(ب) | 5:(أ)"
+  }
+];
+
+document.getElementById('exams-container').innerHTML = exams.map((ex, i) => `
+  <div class="card">
+    <h3>${ex.title}</h3>
+    ${ex.qs.map(q => `<p>${q}</p>`).join('')}
+    <button class="btn-primary no-print" onclick="const k=document.getElementById('key-${i}');k.style.display=k.style.display==='block'?'none':'block';">إظهار / إخفاء نموذج الإجابة</button>
+    <div id="key-${i}" class="answer-key"><strong>مفتاح الإجابة:</strong> ${ex.key}</div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>
